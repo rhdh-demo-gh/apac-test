@@ -1,0 +1,37 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: apac-test
+  title: Apac-test AI Agent
+  description: testing for apac demo
+  tags:
+    - ai
+    - langchain
+    - kafka
+    - python
+    - monitoring
+    - notifications
+  annotations:
+    argocd/app-selector: backstage.io/app=apac-test
+    backstage.io/kubernetes-id: apac-test
+    backstage.io/source-location: url:https://github.com/rhdh-demo-gh/apac-test
+    github.com/project-slug: rhdh-demo-gh/apac-test
+    github.com/workflows: build.yaml
+  links:
+    - url: https://devspaces.apps.cluster-nz5zn.nz5zn.sandbox5486.opentlc.com/#https://github.com/rhdh-demo-gh/apac-test
+      title: OpenShift Dev Spaces (VS Code)
+      icon: web
+    - url: https://devspacesapps.apps.cluster-nz5zn.nz5zn.sandbox5486.opentlc.com/#https://github.com/rhdh-demo-gh/apac-test?che-editor=che-incubator/che-idea/latest
+      title: OpenShift Dev Spaces (JetBrains IntelliJ)
+      icon: web
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:default/evanshortiss
+  system: system:default/ai-customer-service-platform
+  dependsOn:
+    - resource:kafka-message-broker
+    - resource:default/kafka-topic-review
+    - resource:openai-service
+  providesApis: []
+  consumesApis: [] 
